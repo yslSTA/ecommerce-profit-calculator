@@ -1,0 +1,48 @@
+{
+  "version": "2026.12.11",
+  "updatedAt": "2026-12-11",
+  "sourceLabel": "內建基準費率（含蝦皮新舊制）",
+  "shopee": {
+    "legacy": {
+      "label": "現行舊制 (2026/12/10 前)",
+      "nonPromoCommission": 6,
+      "promoCommission": 8,
+      "promoSurcharge": 2,
+      "paymentRate": 2.5,
+      "freeShippingRate": 6,
+      "commissionCap": 300,
+      "promoCap": 250,
+      "buyerShipping": 60,
+      "notice": "現行舊制：一般賣家非促銷成交費 6%、促銷檔期 +2%（8%）；金流服務費 2.5%（無上限）；免運補貼約 6%，成交費與免運皆採分項獨立四捨五入並設單件上限。"
+    },
+    "new2026": {
+      "label": "2026/12/11 新制",
+      "nonPromoCommission": 5.5,
+      "promoCommission": 9.5,
+      "promoSurcharge": 4,
+      "paymentRate": 2.5,
+      "freeShippingPlan1Rate": 6.5,
+      "freeShippingPlan2Fixed": 65,
+      "freeShippingPlan2MinOrder": 100,
+      "commissionCap": 300,
+      "promoCap": 250,
+      "buyerShipping": 60,
+      "notice": "2026/12/11 新制：一般賣家成交費 5.5% 起、金流與系統處理費 2.5%（無上限）；促銷檔期未參加長期蝦幣加收 4%（合計 9.5%）；免運方案一 6.5%、方案二滿 $100 固定 $65。全數分項獨立四捨五入。"
+    }
+  },
+  "myship": {
+    "commissionRate": 0,
+    "codFeeRate": 0,
+    "creditCardRate": 2,
+    "icashPayRate": 2.2,
+    "payoutFee": 10,
+    "buyerShipping": 38
+  },
+  "fami": {
+    "commissionRate": 0,
+    "codFeeRate": 0,
+    "creditCardRate": 2,
+    "payoutFee": 10,
+    "buyerShipping": 39
+  }
+}
