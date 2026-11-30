@@ -655,72 +655,6 @@
                                 <th class="py-3.5 px-4">買家實付(含運)</th>
                                 <th class="py-3.5 px-4">平台手續/撥款費</th>
                    
-        const FEEDBACK_API_BASE = 'https://ecommerce-profit-api.pop880905.workers.dev';
-        async function submitMemberFeedback(event) {
-            event.preventDefault();
-            const button = document.getElementById('submitMemberFeedback');
-            const result = document.getElementById('feedbackResult');
-            const category = document.getElementById('feedbackCategory').value;
-            const subject = document.getElementById('feedbackSubject').value.trim();
-            const message = document.getElementById('feedbackMessage').value.trim();
-            const email = document.getElementById('feedbackEmail').value.trim();
-            const name = document.getElementById('feedbackName').value.trim();
-            if (!category || !subject || !message) {
-                result.textContent = '請填寫回饋類型、主旨及詳細說明。';
-                result.className = 'min-h-5 text-sm text-rose-600'; return;
-            }
-            if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
-                result.textContent = '請確認 Email 格式是否正確。';
-                result.className = 'min-h-5 text-sm text-rose-600'; return;
-            }
-            button.disabled = true; button.textContent = '送出中…';
-            result.textContent = '正在送出您的回饋…'; result.className = 'min-h-5 text-sm text-slate-500';
-            try {
-                const response = await fetch(FEEDBACK_API_BASE + '/api/feedback', {
-                    method:'POST', headers:{'Content-Type':'application/json'},
-                    body:JSON.stringify({source:'free-preview', category, subject, message, contactEmail:email, contactName:name})
-                });
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok) throw new Error(data.error || ('送出失敗（' + response.status + '）'));
-                result.textContent = data.notified ? '感謝您的回饋！已成功收到並寄出通知。' : (data.message || '感謝您的回饋！資料已送出。');
-                result.className = 'min-h-5 text-sm text-emerald-700';
-                document.getElementById('memberFeedbackForm').reset();
-                document.getElementById('feedbackMessageCount').textContent = '0 / 3000';
-            } catch(error) {
-                result.textContent = error.message || '目前無法送出，請稍後再試。';
-                result.className = 'min-h-5 text-sm text-rose-600';
-            } finally { button.disabled = false; button.textContent = '送出回饋 →'; }
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            const modal = document.getElementById('memberFeedbackModal');
-            document.getElementById('memberFeedbackLauncher').addEventListener('click', () => modal.classList.remove('hidden'));
-            document.getElementById('closeMemberFeedback').addEventListener('click', () => modal.classList.add('hidden'));
-            modal.addEventListener('click', event => { if (event.target === modal) modal.classList.add('hidden'); });
-            document.getElementById('memberFeedbackForm').addEventListener('submit', submitMemberFeedback);
-            document.getElementById('feedbackMessage').addEventListener('input', event => {
-                document.getElementById('feedbackMessageCount').textContent = event.target.value.length + ' / 3000';
-            });
-        });
-
-     message:document.getElementById('feedbackMessage').value.trim()
-                })});
-                result.textContent = data.notified ? '已成功送出，通知信已寄出。' : (data.message || '已保存，通知信暫時未寄出。');
-                result.className = 'mt-2 min-h-5 text-center text-xs text-emerald-700';
-                document.getElementById('feedbackSubject').value = '';
-                document.getElementById('feedbackMessage').value = '';
-            } catch(error) { result.textContent = error.message; result.className = 'mt-2 min-h-5 text-center text-xs text-rose-600'; }
-            finally { button.disabled = false; button.textContent = '送出功能建議'; }
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('memberFeedbackLauncher').addEventListener('click', () => document.getElementById('memberFeedbackModal').classList.remove('hidden'));
-            document.getElementById('closeMemberFeedback').addEventListener('click', () => document.getElementById('memberFeedbackModal').classList.add('hidden'));
-            document.getElementById('memberFeedbackModal').addEventListener('click', e => { if (e.target.id === 'memberFeedbackModal') e.currentTarget.classList.add('hidden'); });
-            document.getElementById('feedbackSendCode').addEventListener('click', sendFeedbackLoginCode);
-            document.getElementById('feedbackVerifyCode').addEventListener('click', verifyFeedbackLoginCode);
-            document.getElementById('submitMemberFeedback').addEventListener('click', submitMemberFeedback);
-            if (accessToken) verifyFeedbackMember();
-        });
-
         /**
          * 台灣多平台電商實拿利潤與定價反推計算機 - 核心邏輯
          * 支援外部 rates.json 動態載入、本地快取備援、蝦皮分類精簡分組與 2026/12/11 新舊制一鍵切換
@@ -2006,6 +1940,39 @@
         }
 
         window.addEventListener('DOMContentLoaded', initApp);
-    </script>
+    
+        const FEEDBACK_API_BASE = 'https://ecommerce-profit-api.pop880905.workers.dev';
+        async function submitMemberFeedback(event) {
+            event.preventDefault();
+            const button = document.getElementById('submitMemberFeedback');
+            const result = document.getElementById('feedbackResult');
+            const category = document.getElementById('feedbackCategory').value;
+            const subject = document.getElementById('feedbackSubject').value.trim();
+            const message = document.getElementById('feedbackMessage').value.trim();
+            const email = document.getElementById('feedbackEmail').value.trim();
+            const name = document.getElementById('feedbackName').value.trim();
+            if (!category || !subject || !message) { result.textContent = '請填寫回饋類型、主旨及詳細說明。'; result.className = 'min-h-5 text-sm text-rose-600'; return; }
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { result.textContent = '請確認 Email 格式是否正確。'; result.className = 'min-h-5 text-sm text-rose-600'; return; }
+            button.disabled = true; button.textContent = '送出中…'; result.textContent = '正在送出您的回饋…';
+            try {
+                const response = await fetch(FEEDBACK_API_BASE + '/api/feedback', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'free-preview',category,subject,message,contactEmail:email,contactName:name})});
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.error || ('送出失敗（' + response.status + '）'));
+                result.textContent = data.notified ? '感謝您的回饋！已成功收到並寄出通知。' : (data.message || '感謝您的回饋！資料已送出。');
+                result.className = 'min-h-5 text-sm text-emerald-700';
+                document.getElementById('memberFeedbackForm').reset();
+                document.getElementById('feedbackMessageCount').textContent = '0 / 3000';
+            } catch(error) { result.textContent = error.message || '目前無法送出，請稍後再試。'; result.className = 'min-h-5 text-sm text-rose-600'; }
+            finally { button.disabled = false; button.textContent = '送出回饋 →'; }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('memberFeedbackModal');
+            document.getElementById('memberFeedbackLauncher').addEventListener('click', () => modal.classList.remove('hidden'));
+            document.getElementById('closeMemberFeedback').addEventListener('click', () => modal.classList.add('hidden'));
+            modal.addEventListener('click', event => { if (event.target === modal) modal.classList.add('hidden'); });
+            document.getElementById('memberFeedbackForm').addEventListener('submit', submitMemberFeedback);
+            document.getElementById('feedbackMessage').addEventListener('input', event => { document.getElementById('feedbackMessageCount').textContent = event.target.value.length + ' / 3000'; });
+        });
+</script>
 </body>
 </html>
