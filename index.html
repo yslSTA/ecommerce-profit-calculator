@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>電商實拿利潤與定價反推計算機｜台灣賣家專用</title>
+    <title>電商利潤計算機｜多平台定價與實拿比較</title>
+    <meta name="theme-color" content="#101b3f">
+    <meta name="description" content="台灣電商賣家專用定價與實拿利潤計算工具，支援蝦皮、7-11 賣貨便、全家好賣+ 多平台比較。">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23636bf1'/%3E%3Cstop offset='1' stop-color='%232b3da8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M13 26 32 14l19 12v23H13z' fill='none' stroke='white' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M22 28h20v21H22z' fill='white' fill-opacity='.16' stroke='white' stroke-width='3'/%3E%3Cpath d='M27 42v-5m5 5V32m5 10v-8' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts: Noto Sans TC & Inter -->
@@ -56,20 +59,101 @@
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+    <!-- 帳號登入與試用／正式版入口 -->
+    <div id="accessGate" class="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b1230]/85 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+      <div class="w-full max-w-5xl overflow-hidden rounded-[28px] bg-white shadow-2xl ring-1 ring-white/20 grid grid-cols-1 md:grid-cols-[1.05fr_.95fr] my-auto">
+        <section class="relative overflow-hidden bg-gradient-to-br from-[#111d49] via-[#263b91] to-[#5264dc] p-6 sm:p-9 text-white">
+          <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-28 -left-16 h-72 w-72 rounded-full bg-indigo-300/10"></div>
+          <div class="relative">
+            <div class="mb-8 flex items-center gap-3">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/30 shadow-lg">
+                <svg viewBox="0 0 48 48" class="h-8 w-8" fill="none" aria-hidden="true"><path d="M6 20 24 8l18 12v22H6V20Z" stroke="white" stroke-width="2.8" stroke-linejoin="round"/><path d="M15 23h18v19H15z" fill="white" fill-opacity=".12" stroke="white" stroke-width="2.4"/><path d="M20 35v-5m4 5V26m4 9v-7" stroke="white" stroke-width="2.8" stroke-linecap="round"/></svg>
+              </div>
+              <div><p class="text-lg font-black tracking-wide">電商利潤計算機</p><p class="text-[11px] text-indigo-100">SELLER PROFIT CALCULATOR</p></div>
+            </div>
+            <span class="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-bold tracking-wide">正式版永久買斷</span>
+            <h2 class="mt-4 text-3xl sm:text-[34px] font-black leading-tight">每筆訂單賺多少，<br>一眼就算清楚。</h2>
+            <p class="mt-3 max-w-md text-sm leading-6 text-indigo-100">一次買斷，永久使用。把定價、平台費用與實拿利潤放在同一個工作台。</p>
+            <div class="mt-7 rounded-2xl border border-white/20 bg-white/10 p-4 sm:p-5 backdrop-blur-sm">
+              <div class="flex items-end justify-between gap-3"><div><p class="text-xs font-semibold text-indigo-100">正式版一次買斷</p><p class="mt-1 text-4xl font-black">NT$299</p></div><span class="rounded-full bg-emerald-300/20 px-3 py-1.5 text-xs font-bold text-emerald-100">無月費</span></div>
+              <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                <div class="flex gap-2"><span class="text-emerald-300">✓</span><span>永久使用，不限次數</span></div>
+                <div class="flex gap-2"><span class="text-emerald-300">✓</span><span>後續永久更新：功能、公式與費率</span></div>
+                <div class="flex gap-2"><span class="text-emerald-300">✓</span><span>全通路同條件利潤比較</span></div>
+                <div class="flex gap-2"><span class="text-emerald-300">✓</span><span>正向試算與目標售價反推</span></div>
+                <div class="flex gap-2"><span class="text-emerald-300">✓</span><span>雲端費率同步與更新提示</span></div>
+                <div class="flex gap-2"><span class="text-emerald-300">✓</span><span>Email 登入，跨裝置使用</span></div>
+              </div>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2 text-[11px] font-bold text-white/90"><span class="rounded-lg bg-white/10 px-2.5 py-1.5">蝦皮新舊制</span><span class="rounded-lg bg-white/10 px-2.5 py-1.5">7-ELEVEN 賣貨便</span><span class="rounded-lg bg-white/10 px-2.5 py-1.5">全家好賣+</span></div>
+            <p class="mt-5 text-[11px] leading-5 text-indigo-100/80">永久更新係指本產品後續推出的功能、公式與費率資料更新；實際平台費率仍以各平台公告及帳務為準。</p>
+          </div>
+        </section>
+        <section class="p-6 sm:p-9 flex flex-col justify-center">
+          <div class="mb-6">
+            <p class="text-xs font-extrabold tracking-[.18em] text-indigo-600">WELCOME BACK</p>
+            <h2 class="mt-2 text-2xl font-black text-slate-900">使用 Gmail 信箱登入</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-500">輸入常用 Email，我們會寄送六位數驗證碼。無須提供 Google 密碼。</p>
+          </div>
+          <div id="accessLoginPanel">
+            <label class="mb-2 block text-sm font-bold text-slate-700" for="accessEmail">Gmail / Email</label>
+            <div class="relative">
+              <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M3 6.5 12 13l9-6.5M4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11A1.5 1.5 0 0 1 4.5 5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <input id="accessEmail" type="email" autocomplete="email" class="w-full rounded-xl border border-slate-300 bg-slate-50 py-3.5 pl-11 pr-3 text-sm outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100" placeholder="name@gmail.com">
+            </div>
+            <button id="accessSendCode" type="button" class="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3.5 font-bold text-white shadow-lg shadow-indigo-200 transition hover:bg-indigo-700">寄送登入驗證碼</button>
+            <div id="accessOtpArea" class="mt-5 hidden">
+              <label class="mb-2 block text-sm font-bold text-slate-700" for="accessOtp">輸入六位數驗證碼</label>
+              <input id="accessOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-3.5 text-center text-2xl font-bold tracking-[.5em] outline-none focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100" placeholder="000000">
+              <button id="accessVerifyCode" type="button" class="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3.5 font-bold text-white transition hover:bg-slate-700">驗證並登入</button>
+            </div>
+            <p class="mt-4 text-center text-xs leading-5 text-slate-400">登入驗證碼有效 10 分鐘。請勿將驗證碼提供給他人。</p>
+            <p class="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800">目前仍在測試階段，登入寄信僅開放設定的測試信箱。正式公開前需完成正式寄件網域與一般用戶開放設定。</p>
+          </div>
+          <div id="accessTrialPanel" class="hidden">
+            <div class="rounded-2xl bg-emerald-50 p-4 text-center"><div class="text-2xl">🎁</div><p class="mt-2 font-extrabold text-emerald-900">你有一次免費試算資格</p><p class="mt-1 text-sm text-emerald-800">先填好商品與費率資料，再執行唯一一次計算。</p></div>
+            <button id="accessUseTrial" type="button" class="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3.5 font-bold text-white shadow-lg shadow-indigo-200">開始免費試算一次</button>
+          </div>
+          <div id="accessPurchasePanel" class="hidden">
+            <div class="rounded-2xl bg-slate-50 p-4 text-center"><p class="font-extrabold text-slate-900">免費試算額度已使用</p><p class="mt-1 text-sm text-slate-600">升級正式版，永久解鎖完整功能與後續更新。</p></div>
+            <button id="accessCheckout" type="button" class="mt-4 w-full rounded-xl bg-emerald-600 px-4 py-3.5 font-extrabold text-white shadow-lg shadow-emerald-100 hover:bg-emerald-700">NT$299 開通正式版</button>
+            <p class="mt-2 text-center text-xs text-slate-400">一次付款・永久使用・無月費</p>
+          </div>
+          <div id="accessLicensedPanel" class="hidden text-center">
+            <div class="rounded-2xl bg-emerald-50 p-5"><div class="text-3xl">✓</div><p class="mt-2 font-extrabold text-emerald-900">正式版永久授權已啟用</p><p class="mt-1 text-sm text-emerald-800">歡迎回來，現在可以不限次數使用。</p></div>
+            <button id="accessEnterLicensed" type="button" class="mt-4 w-full rounded-xl bg-indigo-600 px-4 py-3.5 font-bold text-white">進入計算機</button>
+            <div class="mt-5 border-t border-slate-200 pt-5 text-left">
+              <div class="flex items-center gap-2"><span class="text-xl">✉️</span><div><p class="font-extrabold text-slate-900">會員專屬・功能許願與聯絡我們</p><p class="text-xs text-slate-500">僅永久付費會員可提交，建議將寄送給產品團隊。</p></div></div>
+              <label for="feedbackCategory" class="mt-3 block text-sm font-bold text-slate-700">需求分類</label>
+              <select id="feedbackCategory" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"><option>新增銷售平台</option><option>計算功能</option><option>費率更新</option><option>報表功能</option><option>操作介面</option><option>問題回報</option><option>其他建議</option></select>
+              <label for="feedbackSubject" class="mt-3 block text-sm font-bold text-slate-700">需求標題</label>
+              <input id="feedbackSubject" maxlength="120" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="例如：新增 MOMO 平台計算">
+              <label for="feedbackMessage" class="mt-3 block text-sm font-bold text-slate-700">詳細內容</label>
+              <textarea id="feedbackMessage" maxlength="5000" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="請描述希望新增或改善的功能……"></textarea>
+              <button id="submitMemberFeedback" type="button" class="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 font-bold text-white">送出功能建議</button>
+              <p id="feedbackResult" class="mt-2 min-h-5 text-center text-xs text-slate-500" aria-live="polite"></p>
+            </div>
+          </div>
+          <p id="accessMessage" role="status" aria-live="polite" class="mt-4 min-h-5 text-center text-sm text-slate-600"></p>
+        </section>
+      </div>
+    </div>
+    <div id="trialActionBar" class="hidden fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-2xl bg-slate-900 px-4 py-3 text-white shadow-2xl">
+      <div class="flex items-center gap-3"><span class="text-sm">已填好資料？免費額度只會計算一次。</span><button id="runTrialCalculation" class="whitespace-nowrap rounded-xl bg-indigo-500 px-4 py-2 text-sm font-bold">執行唯一一次試算</button></div>
+    </div>
+
 
     <!-- 頂部導覽列 -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
-                    <!-- 計算機圖示 SVG -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-800 text-white flex items-center justify-center shadow-lg shadow-indigo-200 ring-1 ring-indigo-300/50">
+                    <svg viewBox="0 0 48 48" class="h-8 w-8" fill="none" aria-hidden="true"><path d="M6 20 24 8l18 12v22H6V20Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M15 23h18v19H15z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="2.4"/><path d="M20 35v-5m4 5V26m4 9v-7" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">電商定價與實拿利潤計算機</h1>
-                    <p class="text-xs text-slate-500 hidden sm:block">專為台灣個人小賣家設計｜支援蝦皮、7-11 賣貨便、全家好賣+</p>
+                    <h1 class="text-lg sm:text-xl font-black text-slate-900 tracking-tight leading-tight">電商利潤計算機｜多平台定價與實拿比較</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">台灣賣家專用｜蝦皮、7-11 賣貨便、全家好賣+ 多平台比較</p>
                 </div>
             </div>
             
@@ -101,6 +185,7 @@
                     </svg>
                     <span>重新檢查更新</span>
                 </button>
+                <span class="text-slate-600 hidden">|</span>
             </div>
         </div>
     </div>
@@ -643,7 +728,7 @@
     <!-- 頁尾說明 -->
     <footer class="bg-white border-t border-slate-200 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-            <p>© 2026 台灣電商賣家利潤試算工具｜支援雲端費率同步與本地離線快取。</p>
+            <p>© 2026 電商利潤計算機｜台灣賣家定價與利潤工具</p>
             <p>註：各平台費率可能隨促銷檔期或賣家等級調整，實際扣款金額請以各平台後台帳務明細為準。</p>
         </div>
     </footer>
@@ -659,6 +744,125 @@
     </div>
 
     <script>
+        const ACCESS_API_BASE = 'https://ecommerce-profit-api.pop880905.workers.dev';
+        const ACCESS_TOKEN_KEY = 'ecommerce_profit_access_token';
+        let accessToken = '';
+        let accessInfo = null;
+        let trialMode = false;
+        let trialCalculationPermit = false;
+        let trialCalculationUsed = false;
+        function accessMessage(message, error = false) {
+            const el = document.getElementById('accessMessage');
+            el.textContent = message || '';
+            el.className = 'mt-4 min-h-5 text-center text-sm ' + (error ? 'text-rose-600' : 'text-slate-600');
+        }
+        function showAccessPanel(panelId) {
+            ['accessLoginPanel','accessTrialPanel','accessPurchasePanel','accessLicensedPanel'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== panelId));
+        }
+        function unlockCalculator(message) {
+            document.getElementById('accessGate').classList.add('hidden');
+            if (message && typeof showToast === 'function') showToast(message);
+        }
+        async function accessRequest(path, options = {}) {
+            const headers = Object.assign({'Content-Type':'application/json'}, options.headers || {});
+            if (accessToken) headers.Authorization = 'Bearer ' + accessToken;
+            const response = await fetch(ACCESS_API_BASE + path, Object.assign({}, options, {headers}));
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || ('服務回應 ' + response.status));
+            return data;
+        }
+        async function refreshAccessState() {
+            if (!accessToken) { document.getElementById('accessGate').classList.remove('hidden'); showAccessPanel('accessLoginPanel'); return; }
+            try {
+                accessInfo = await accessRequest('/api/auth/me', {method:'GET'});
+                document.getElementById('accessGate').classList.remove('hidden');
+                if (accessInfo.licensed) showAccessPanel('accessLicensedPanel');
+                else if (accessInfo.trialAvailable) showAccessPanel('accessTrialPanel');
+                else showAccessPanel('accessPurchasePanel');
+            } catch (error) {
+                accessToken = ''; storageRemove(ACCESS_TOKEN_KEY);
+                document.getElementById('accessGate').classList.remove('hidden'); showAccessPanel('accessLoginPanel');
+                accessMessage('登入狀態已失效，請重新登入。', true);
+            }
+        }
+        async function sendAccessCode() {
+            const email = document.getElementById('accessEmail').value.trim();
+            if (!email) return accessMessage('請先輸入 Email。', true);
+            const button = document.getElementById('accessSendCode'); button.disabled = true; button.textContent = '寄送中…';
+            try {
+                await accessRequest('/api/auth/request-code', {method:'POST', body:JSON.stringify({email})});
+                document.getElementById('accessOtpArea').classList.remove('hidden'); accessMessage('驗證碼已寄出，請查看 Email（10 分鐘內有效）。');
+            } catch (error) { accessMessage(error.message, true); }
+            finally { button.disabled = false; button.textContent = '重新寄送登入驗證碼'; }
+        }
+        async function verifyAccessCode() {
+            const email = document.getElementById('accessEmail').value.trim(); const code = document.getElementById('accessOtp').value.trim();
+            try {
+                const data = await accessRequest('/api/auth/verify-code', {method:'POST', body:JSON.stringify({email,code})});
+                accessToken = data.token; storageSet(ACCESS_TOKEN_KEY, accessToken); await refreshAccessState();
+            } catch (error) { accessMessage(error.message, true); }
+        }
+        async function consumeFreeTrial() {
+            const button = document.getElementById('accessUseTrial'); button.disabled = true; button.textContent = '確認額度中…';
+            try {
+                const data = await accessRequest('/api/trial/use', {method:'POST', body:'{}'});
+                if (data.licensed) { unlockCalculator('永久授權已啟用。'); return; }
+                if (!data.trialConsumed) throw new Error('目前無法啟用免費試算。');
+                trialMode = true; trialCalculationPermit = false; trialCalculationUsed = false;
+                const resultPanel = document.querySelector('[class~="lg:col-span-5"][class~="lg:sticky"]');
+                if (resultPanel) resultPanel.style.display = 'none';
+                const comparison = document.getElementById('comparisonSubtitle');
+                if (comparison) { const section = comparison.closest('section'); if (section) section.style.display = 'none'; }
+                document.getElementById('trialActionBar').classList.remove('hidden');
+                unlockCalculator('請先填妥商品與費率資料，再執行唯一一次試算。');
+            } catch (error) {
+                if (/already been used/i.test(error.message)) showAccessPanel('accessPurchasePanel');
+                accessMessage(error.message, true);
+            } finally { button.disabled = false; button.textContent = '開始免費試算一次'; }
+        }
+        function runSingleTrialCalculation() {
+            if (!trialMode || trialCalculationUsed) return;
+            trialCalculationPermit = true;
+            calculateAndRender();
+        }
+        async function startAccessCheckout() {
+            const button = document.getElementById('accessCheckout'); button.disabled = true; button.textContent = '正在建立訂單…';
+            try {
+                const response = await fetch(ACCESS_API_BASE + '/api/checkout', {method:'POST', headers:{'Authorization':'Bearer '+accessToken}});
+                if (!response.ok) { const data = await response.json().catch(()=>({})); throw new Error(data.error || '無法建立付款訂單'); }
+                const paymentPage = await response.text(); document.open(); document.write(paymentPage); document.close();
+            } catch (error) { accessMessage(error.message, true); button.disabled = false; button.textContent = 'NT$299 永久買斷'; }
+        }
+        async function submitMemberFeedback() {
+            const button = document.getElementById('submitMemberFeedback');
+            const result = document.getElementById('feedbackResult');
+            button.disabled = true; button.textContent = '送出中…'; result.textContent = '';
+            try {
+                const data = await accessRequest('/api/feedback', {method:'POST', body:JSON.stringify({
+                    category: document.getElementById('feedbackCategory').value,
+                    subject: document.getElementById('feedbackSubject').value.trim(),
+                    message: document.getElementById('feedbackMessage').value.trim()
+                })});
+                result.textContent = data.notified ? '已成功送出，感謝你的建議！' : (data.message || '已保存，通知信暫時未寄出。');
+                result.className = 'mt-2 min-h-5 text-center text-xs text-emerald-700';
+                document.getElementById('feedbackSubject').value = '';
+                document.getElementById('feedbackMessage').value = '';
+            } catch (error) {
+                result.textContent = error.message || '送出失敗，請稍後再試。';
+                result.className = 'mt-2 min-h-5 text-center text-xs text-rose-600';
+            } finally { button.disabled = false; button.textContent = '送出功能建議'; }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            accessToken = storageGet(ACCESS_TOKEN_KEY) || '';
+            document.getElementById('submitMemberFeedback').addEventListener('click', submitMemberFeedback);
+            document.getElementById('accessSendCode').addEventListener('click', sendAccessCode);
+            document.getElementById('accessVerifyCode').addEventListener('click', verifyAccessCode);
+            document.getElementById('accessUseTrial').addEventListener('click', consumeFreeTrial);
+            document.getElementById('accessCheckout').addEventListener('click', startAccessCheckout);
+            document.getElementById('accessEnterLicensed').addEventListener('click', () => unlockCalculator());
+            document.getElementById('runTrialCalculation').addEventListener('click', runSingleTrialCalculation);
+        });
+
         /**
          * 台灣多平台電商實拿利潤與定價反推計算機 - 核心邏輯
          * 支援外部 rates.json 動態載入、本地快取備援、蝦皮分類精簡分組與 2026/12/11 新舊制一鍵切換
@@ -862,6 +1066,7 @@
             syncInputsFromState();
             updateUIControls();
             calculateAndRender();
+            await refreshAccessState();
 
             await fetchRemoteRates(false);
         }
@@ -1623,6 +1828,25 @@
 
         // 主渲染函式：更新右側看板與底部三平台比較表
         function calculateAndRender() {
+            if (trialMode) {
+                if (!trialCalculationPermit || trialCalculationUsed) return;
+                trialCalculationPermit = false;
+                trialCalculationUsed = true;
+                calculateAndRenderCore();
+                document.getElementById('trialActionBar').classList.add('hidden');
+                const resultPanel = document.querySelector('[class~="lg:col-span-5"][class~="lg:sticky"]');
+                if (resultPanel) resultPanel.style.display = '';
+                const comparison = document.getElementById('comparisonSubtitle');
+                if (comparison) { const section = comparison.closest('section'); if (section) section.style.display = ''; }
+                document.getElementById('accessGate').classList.remove('hidden');
+                showAccessPanel('accessPurchasePanel');
+                accessMessage('本次免費試算已完成。如需再次計算，請購買 NT$299 永久授權。');
+                return;
+            }
+            calculateAndRenderCore();
+        }
+
+        function calculateAndRenderCore() {
             const currentRes = calculatePlatformMetrics(state.platform);
 
             const resPriceLabel = document.getElementById('resPriceLabel');
@@ -1855,6 +2079,8 @@
                 setPlatform(platformKey);
             }
         }
+
+
 
         // 一鍵複製試算明細至剪貼簿
         async function copySummary() {
