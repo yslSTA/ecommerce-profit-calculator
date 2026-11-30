@@ -190,6 +190,21 @@
         </div>
     </div>
 
+
+    <!-- 永久會員專屬回饋入口 -->
+    <button id="memberFeedbackLauncher" type="button" class="hidden fixed bottom-5 right-5 z-50 rounded-full bg-indigo-700 px-5 py-3.5 font-bold text-white shadow-xl hover:bg-indigo-800">
+      ✉️ 會員回饋／聯絡我們
+    </button>
+    <div id="memberFeedbackModal" class="hidden fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/60 p-4">
+      <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-lg font-extrabold text-slate-900">會員專屬・功能許願與聯絡我們</h2>
+          <button id="closeMemberFeedback" type="button" class="rounded-lg px-3 py-2 text-slate-500 hover:bg-slate-100" aria-label="關閉">✕</button>
+        </div>
+        <div id="memberFeedbackModalBody"></div>
+      </div>
+    </div>
+
     <!-- 主要內容區塊 -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
@@ -859,7 +874,17 @@
             document.getElementById('accessVerifyCode').addEventListener('click', verifyAccessCode);
             document.getElementById('accessUseTrial').addEventListener('click', consumeFreeTrial);
             document.getElementById('accessCheckout').addEventListener('click', startAccessCheckout);
-            document.getElementById('accessEnterLicensed').addEventListener('click', () => unlockCalculator());
+            document.getElementById('accessEnterLicensed').addEventListener('click', () => {
+                unlockCalculator();
+                document.getElementById('memberFeedbackLauncher').classList.remove('hidden');
+            });
+            const feedbackSection = document.getElementById('submitMemberFeedback').closest('.mt-5.border-t');
+            document.getElementById('memberFeedbackModalBody').appendChild(feedbackSection);
+            document.getElementById('memberFeedbackLauncher').addEventListener('click', () => document.getElementById('memberFeedbackModal').classList.remove('hidden'));
+            document.getElementById('closeMemberFeedback').addEventListener('click', () => document.getElementById('memberFeedbackModal').classList.add('hidden'));
+            document.getElementById('memberFeedbackModal').addEventListener('click', event => {
+                if (event.target.id === 'memberFeedbackModal') event.currentTarget.classList.add('hidden');
+            });
             document.getElementById('runTrialCalculation').addEventListener('click', runSingleTrialCalculation);
         });
 
