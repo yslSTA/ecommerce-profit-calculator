@@ -1626,21 +1626,6 @@
 
         // 主渲染函式：更新右側看板與底部三平台比較表
         function calculateAndRender() {
-            if (trialMode) {
-                if (!trialCalculationPermit || trialCalculationUsed) return;
-                trialCalculationPermit = false;
-                trialCalculationUsed = true;
-                calculateAndRenderCore();
-                document.getElementById('trialActionBar').classList.add('hidden');
-                const resultPanel = document.querySelector('[class~="lg:col-span-5"][class~="lg:sticky"]');
-                if (resultPanel) resultPanel.style.display = '';
-                const comparison = document.getElementById('comparisonSubtitle');
-                if (comparison) { const section = comparison.closest('section'); if (section) section.style.display = ''; }
-                document.getElementById('accessGate').classList.remove('hidden');
-                showAccessPanel('accessPurchasePanel');
-                accessMessage('本次免費試算已完成。如需再次計算，請購買 NT$299 永久授權。');
-                return;
-            }
             calculateAndRenderCore();
         }
 
