@@ -61,29 +61,30 @@
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
 
     <div class="bg-emerald-700 px-4 py-2 text-center text-sm font-bold text-white">公開完整功能測試版｜免付款、計算不限次數；會員回饋可用付費會員帳號登入測試</div>
-    <button id="memberFeedbackLauncher" type="button" class="fixed bottom-5 right-5 z-50 rounded-full bg-indigo-700 px-5 py-3.5 font-bold text-white shadow-xl hover:bg-indigo-800">✉️ 會員回饋／聯絡我們</button>
-    <div id="memberFeedbackModal" class="hidden fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/60 p-4">
-      <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
-        <div class="mb-4 flex items-center justify-between"><h2 class="text-lg font-extrabold text-slate-900">會員專屬・功能許願與聯絡我們</h2><button id="closeMemberFeedback" type="button" class="rounded-lg px-3 py-2 text-slate-500">✕</button></div>
-        <div id="feedbackLoginPanel">
-          <p class="mb-3 text-sm text-slate-600">免費測試站的計算功能不需登入。若要測試正式會員回饋寄送，請使用具有永久授權的會員 Email 登入。</p>
-          <label class="mb-1 block text-sm font-bold" for="feedbackLoginEmail">會員 Email</label>
-          <input id="feedbackLoginEmail" type="email" autocomplete="email" class="w-full rounded-xl border border-slate-300 px-3 py-3" placeholder="name@gmail.com">
-          <button id="feedbackSendCode" type="button" class="mt-3 w-full rounded-xl bg-indigo-600 px-4 py-3 font-bold text-white">寄送登入驗證碼</button>
-          <div id="feedbackOtpArea" class="hidden mt-3"><label class="mb-1 block text-sm font-bold" for="feedbackOtp">六位數驗證碼</label><input id="feedbackOtp" inputmode="numeric" maxlength="6" class="w-full rounded-xl border border-slate-300 px-3 py-3 text-center text-xl tracking-widest" placeholder="000000"><button id="feedbackVerifyCode" type="button" class="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 font-bold text-white">驗證會員資格</button></div>
-          <p id="feedbackLoginStatus" class="mt-3 text-sm text-slate-600" aria-live="polite"></p>
+
+    <button id="memberFeedbackLauncher" type="button" class="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-indigo-700 px-5 py-3.5 font-bold text-white shadow-xl transition hover:-translate-y-0.5 hover:bg-indigo-800 focus:outline-none focus:ring-4 focus:ring-indigo-200">
+      <span aria-hidden="true">✉</span><span>回饋與功能許願</span>
+    </button>
+    <div id="memberFeedbackModal" class="hidden fixed inset-0 z-[90] overflow-y-auto bg-slate-950/60 p-4 backdrop-blur-sm">
+      <div class="mx-auto my-6 w-full max-w-2xl overflow-hidden rounded-3xl bg-white shadow-2xl">
+        <div class="bg-gradient-to-r from-slate-900 via-indigo-900 to-indigo-700 px-6 py-6 text-white sm:px-8">
+          <div class="flex items-start justify-between gap-4">
+            <div><p class="text-xs font-bold uppercase tracking-[.18em] text-indigo-200">PRODUCT FEEDBACK</p><h2 class="mt-2 text-2xl font-extrabold">讓電商利潤計算機更好用</h2><p class="mt-2 text-sm leading-6 text-indigo-100">歡迎提出新功能、費率修正或操作建議，協助我們持續改善產品。</p></div>
+            <button id="closeMemberFeedback" type="button" class="rounded-xl bg-white/10 px-3 py-2 text-white hover:bg-white/20" aria-label="關閉">✕</button>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs"><span class="rounded-full bg-white/10 px-3 py-1.5">公開免費測試站</span><span class="rounded-full bg-white/10 px-3 py-1.5">免登入</span><span class="rounded-full bg-white/10 px-3 py-1.5">免付費</span></div>
         </div>
-        <div id="feedbackFormPanel" class="hidden">
-          <p class="mb-3 text-sm text-emerald-700">會員已驗證。提交後會儲存回饋並通知管理員。</p>
-          <label class="block text-sm font-bold" for="feedbackCategory">需求分類</label>
-          <select id="feedbackCategory" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5"><option>新增銷售平台</option><option>計算功能</option><option>費率更新</option><option>報表功能</option><option>操作介面</option><option>問題回報</option><option>其他建議</option></select>
-          <label class="mt-3 block text-sm font-bold" for="feedbackSubject">需求標題</label>
-          <input id="feedbackSubject" maxlength="120" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5" placeholder="例如：新增 MOMO 平台計算">
-          <label class="mt-3 block text-sm font-bold" for="feedbackMessage">詳細內容</label>
-          <textarea id="feedbackMessage" maxlength="5000" rows="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5" placeholder="請描述希望新增或改善的功能……"></textarea>
-          <button id="submitMemberFeedback" type="button" class="mt-3 w-full rounded-xl bg-slate-900 px-4 py-3 font-bold text-white">送出功能建議</button>
-          <p id="feedbackResult" class="mt-2 min-h-5 text-center text-xs" aria-live="polite"></p>
-        </div>
+        <form id="memberFeedbackForm" class="space-y-5 px-6 py-6 sm:px-8" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div><label for="feedbackName" class="mb-1.5 block text-sm font-bold text-slate-700">稱呼 <span class="font-normal text-slate-400">選填</span></label><input id="feedbackName" maxlength="60" autocomplete="name" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" placeholder="怎麼稱呼您？"></div>
+            <div><label for="feedbackEmail" class="mb-1.5 block text-sm font-bold text-slate-700">聯絡 Email <span class="font-normal text-slate-400">選填</span></label><input id="feedbackEmail" type="email" maxlength="254" autocomplete="email" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" placeholder="方便我們回覆您"></div>
+          </div>
+          <div><label for="feedbackCategory" class="mb-1.5 block text-sm font-bold text-slate-700">回饋類型 <span class="text-rose-500">*</span></label><select id="feedbackCategory" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"><option value="">請選擇回饋類型</option><option>新增銷售平台</option><option>計算功能優化</option><option>費率或規則修正</option><option>報表與資料匯出</option><option>介面與操作體驗</option><option>錯誤回報</option><option>其他建議</option></select></div>
+          <div><label for="feedbackSubject" class="mb-1.5 block text-sm font-bold text-slate-700">主旨 <span class="text-rose-500">*</span></label><input id="feedbackSubject" required maxlength="120" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" placeholder="用一句話描述您的建議或問題"></div>
+          <div><div class="mb-1.5 flex items-center justify-between"><label for="feedbackMessage" class="text-sm font-bold text-slate-700">詳細說明 <span class="text-rose-500">*</span></label><span id="feedbackMessageCount" class="text-xs text-slate-400">0 / 3000</span></div><textarea id="feedbackMessage" required maxlength="3000" rows="5" class="w-full resize-y rounded-xl border border-slate-300 px-3.5 py-3 text-sm leading-6 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" placeholder="請描述目前遇到的情況、期待的功能，或重現問題的步驟……"></textarea><p class="mt-1.5 text-xs text-slate-400">可提供使用平台、操作步驟及預期結果，方便我們評估。</p></div>
+          <div class="rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-3 text-xs leading-5 text-indigo-800"><strong>隱私提醒：</strong>請勿填寫密碼、付款卡號或其他敏感資料。聯絡 Email 僅供回覆本次建議使用。</div>
+          <div class="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between"><p id="feedbackResult" class="min-h-5 text-sm text-slate-500" aria-live="polite"></p><button id="submitMemberFeedback" type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-700 px-6 py-3 font-bold text-white shadow-lg transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60">送出回饋 →</button></div>
+        </form>
       </div>
     </div>
     <!-- 頂部導覽列 -->
@@ -653,97 +654,55 @@
                                 <th id="thPriceCol" class="py-3.5 px-4">預計售價</th>
                                 <th class="py-3.5 px-4">買家實付(含運)</th>
                                 <th class="py-3.5 px-4">平台手續/撥款費</th>
-                                <th class="py-3.5 px-4">賣家總成本(含稅)</th>
-                                <th class="py-3.5 px-4">最終實拿淨利</th>
-                                <th class="py-3.5 px-4 rounded-tr-xl text-right">真實毛利率</th>
-                            </tr>
-                        </thead>
-                        <tbody id="comparisonTableBody" class="divide-y divide-slate-100 text-sm">
-                            <!-- 由 JavaScript 動態渲染三大平台列 -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- 頁尾說明 -->
-    <footer class="bg-white border-t border-slate-200 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-            <p>© 2026 電商利潤計算機｜台灣賣家定價與利潤工具</p>
-            <p>註：各平台費率可能隨促銷檔期或賣家等級調整，實際扣款金額請以各平台後台帳務明細為準。</p>
-        </div>
-    </footer>
-
-    <!-- 自訂提示訊息 Toast（取代 alert） -->
-    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-            <span id="toastMessage">已複製試算明細到剪貼簿！</span>
-        </div>
-    </div>
-
-    <script>
-
-        const ACCESS_API_BASE = 'https://ecommerce-profit-api.pop880905.workers.dev';
-        const ACCESS_TOKEN_KEY = 'ecommerce_profit_feedback_token';
-        let accessToken = storageGet(ACCESS_TOKEN_KEY) || '';
-        async function accessRequest(path, options = {}) {
-            const headers = Object.assign({'Content-Type':'application/json'}, options.headers || {});
-            if (accessToken) headers.Authorization = 'Bearer ' + accessToken;
-            const response = await fetch(ACCESS_API_BASE + path, Object.assign({}, options, {headers}));
-            const data = await response.json().catch(() => ({}));
-            if (!response.ok) throw new Error(data.error || ('服務回應 ' + response.status));
-            return data;
-        }
-        async function verifyFeedbackMember() {
-            const status = document.getElementById('feedbackLoginStatus');
-            try {
-                const info = await accessRequest('/api/auth/me', {method:'GET'});
-                if (!info.licensed) throw new Error('此 Email 尚未有永久授權。免費測試站的計算功能仍可正常使用；回饋寄送測試需使用已購買會員帳號。');
-                document.getElementById('feedbackLoginPanel').classList.add('hidden');
-                document.getElementById('feedbackFormPanel').classList.remove('hidden');
-            } catch(error) {
-                status.textContent = error.message;
-                status.className = 'mt-3 text-sm text-rose-600';
-                if (!accessToken) return;
-                accessToken = ''; storageRemove(ACCESS_TOKEN_KEY);
-            }
-        }
-        async function sendFeedbackLoginCode() {
-            const email = document.getElementById('feedbackLoginEmail').value.trim();
-            const status = document.getElementById('feedbackLoginStatus');
-            if (!email) { status.textContent = '請輸入 Email。'; return; }
-            const btn = document.getElementById('feedbackSendCode'); btn.disabled = true; btn.textContent = '寄送中…';
-            try {
-                await accessRequest('/api/auth/request-code', {method:'POST', body:JSON.stringify({email})});
-                document.getElementById('feedbackOtpArea').classList.remove('hidden');
-                status.textContent = '驗證碼已寄出，請查看信箱。';
-            } catch(error) { status.textContent = error.message; status.className = 'mt-3 text-sm text-rose-600'; }
-            finally { btn.disabled = false; btn.textContent = '重新寄送登入驗證碼'; }
-        }
-        async function verifyFeedbackLoginCode() {
-            const email = document.getElementById('feedbackLoginEmail').value.trim();
-            const code = document.getElementById('feedbackOtp').value.trim();
-            const status = document.getElementById('feedbackLoginStatus');
-            try {
-                const data = await accessRequest('/api/auth/verify-code', {method:'POST', body:JSON.stringify({email,code})});
-                accessToken = data.token; storageSet(ACCESS_TOKEN_KEY, accessToken);
-                await verifyFeedbackMember();
-            } catch(error) { status.textContent = error.message; status.className = 'mt-3 text-sm text-rose-600'; }
-        }
-        async function submitMemberFeedback() {
+                   
+        const FEEDBACK_API_BASE = 'https://ecommerce-profit-api.pop880905.workers.dev';
+        async function submitMemberFeedback(event) {
+            event.preventDefault();
             const button = document.getElementById('submitMemberFeedback');
             const result = document.getElementById('feedbackResult');
-            button.disabled = true; button.textContent = '送出中…'; result.textContent = '';
+            const category = document.getElementById('feedbackCategory').value;
+            const subject = document.getElementById('feedbackSubject').value.trim();
+            const message = document.getElementById('feedbackMessage').value.trim();
+            const email = document.getElementById('feedbackEmail').value.trim();
+            const name = document.getElementById('feedbackName').value.trim();
+            if (!category || !subject || !message) {
+                result.textContent = '請填寫回饋類型、主旨及詳細說明。';
+                result.className = 'min-h-5 text-sm text-rose-600'; return;
+            }
+            if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+                result.textContent = '請確認 Email 格式是否正確。';
+                result.className = 'min-h-5 text-sm text-rose-600'; return;
+            }
+            button.disabled = true; button.textContent = '送出中…';
+            result.textContent = '正在送出您的回饋…'; result.className = 'min-h-5 text-sm text-slate-500';
             try {
-                const data = await accessRequest('/api/feedback', {method:'POST', body:JSON.stringify({
-                    category:document.getElementById('feedbackCategory').value,
-                    subject:document.getElementById('feedbackSubject').value.trim(),
-                    message:document.getElementById('feedbackMessage').value.trim()
+                const response = await fetch(FEEDBACK_API_BASE + '/api/feedback', {
+                    method:'POST', headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({source:'free-preview', category, subject, message, contactEmail:email, contactName:name})
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.error || ('送出失敗（' + response.status + '）'));
+                result.textContent = data.notified ? '感謝您的回饋！已成功收到並寄出通知。' : (data.message || '感謝您的回饋！資料已送出。');
+                result.className = 'min-h-5 text-sm text-emerald-700';
+                document.getElementById('memberFeedbackForm').reset();
+                document.getElementById('feedbackMessageCount').textContent = '0 / 3000';
+            } catch(error) {
+                result.textContent = error.message || '目前無法送出，請稍後再試。';
+                result.className = 'min-h-5 text-sm text-rose-600';
+            } finally { button.disabled = false; button.textContent = '送出回饋 →'; }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const modal = document.getElementById('memberFeedbackModal');
+            document.getElementById('memberFeedbackLauncher').addEventListener('click', () => modal.classList.remove('hidden'));
+            document.getElementById('closeMemberFeedback').addEventListener('click', () => modal.classList.add('hidden'));
+            modal.addEventListener('click', event => { if (event.target === modal) modal.classList.add('hidden'); });
+            document.getElementById('memberFeedbackForm').addEventListener('submit', submitMemberFeedback);
+            document.getElementById('feedbackMessage').addEventListener('input', event => {
+                document.getElementById('feedbackMessageCount').textContent = event.target.value.length + ' / 3000';
+            });
+        });
+
+     message:document.getElementById('feedbackMessage').value.trim()
                 })});
                 result.textContent = data.notified ? '已成功送出，通知信已寄出。' : (data.message || '已保存，通知信暫時未寄出。');
                 result.className = 'mt-2 min-h-5 text-center text-xs text-emerald-700';
